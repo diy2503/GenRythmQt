@@ -25,16 +25,16 @@ private:
     void updateTempo(void);
 
 private slots:
-    void on_BtnPlay_clicked();
-    void on_BtnStop_clicked();
-    void on_BtnGenerate_clicked();
-    void on_BtnLoad_clicked();
-    void on_BtnSave_clicked();
-    void on_ChkLoop_checkStateChanged(const Qt::CheckState &arg1);
-    void on_SbTempo_valueChanged(int arg1);
-    void on_Rd8Notes_toggled(bool checked);
-    void on_Rd16Notes_toggled(bool checked);
-    void on_ChkLinear_checkStateChanged(const Qt::CheckState &arg1);
+    void on_btnPlay_clicked();
+    void on_btnStop_clicked();
+    void on_btnGenerate_clicked();
+    void on_btnLoad_clicked();
+    void on_btnSave_clicked();
+    void on_chkLoop_checkStateChanged(const Qt::CheckState &arg1);
+    void on_sbTempo_valueChanged(int arg1);
+    void on_rd8Notes_toggled(bool checked);
+    void on_rd16Notes_toggled(bool checked);
+    void on_chkLinear_checkStateChanged(const Qt::CheckState &arg1);
 
     void on_playerPosChanged(uint8_t p_pos);
     void updateWidgets();

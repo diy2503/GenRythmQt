@@ -40,19 +40,6 @@ MainWindow::MainWindow(QWidget *parent)
     //m_pBarView = make_shared<QBarImg>(m_pbar, ui->layoutBar);
     m_pBarView = make_shared<QBarSquare>(m_pbar, ui->layoutBar);
 
-    // UI connections
-    connect(ui->btnPlay,        SIGNAL(clicked()),                          this,   SLOT(on_BtnPlay_clicked()));
-    connect(ui->btnStop,        SIGNAL(clicked()),                          this,   SLOT(on_BtnStop_clicked()));
-    connect(ui->btnGenerate,    SIGNAL(clicked()),                          this,   SLOT(on_BtnGenerate_clicked()));
-    connect(ui->btnLoad,        SIGNAL(clicked()),                          this,   SLOT(on_BtnLoad_clicked()));
-    connect(ui->btnSave,        SIGNAL(clicked()),                          this,   SLOT(on_BtnSave_clicked()));
-    connect(ui->chkLoop,        SIGNAL(checkStateChanged(Qt::CheckState)),  this,   SLOT(on_ChkLoop_checkStateChanged(const Qt::CheckState &)));
-    connect(ui->sbTempo,        SIGNAL(valueChanged(int)),                  this,   SLOT(on_SbTempo_valueChanged(int)));
-    connect(ui->rd8Notes,       SIGNAL(toggled(bool)),                      this,   SLOT(on_Rd8Notes_toggled(bool)));
-    connect(ui->rd16Notes,      SIGNAL(toggled(bool)),                      this,   SLOT(on_Rd16Notes_toggled(bool)));
-    connect(ui->chkLinear,      SIGNAL(checkStateChanged(Qt::CheckState)),  this,   SLOT(on_ChkLinear_checkStateChanged(const Qt::CheckState)));
-
-
     //// UI state initialization
     // Checkbox loop
     ui->chkLoop->setCheckState(QPlayer::getInstance().getLoop()? Checked : Unchecked);
@@ -85,9 +72,9 @@ void MainWindow::updateWidgets()
     auto playerStatus = QPlayer::getInstance().getStatus();
 
     // Buttons text and enabling
-    ui->btnPlay->setText((playerStatus == ePlayStatus_play)? LABEL_PAUSE : LABEL_PLAY);
+    ui->btnPlay->setText((playerStatus == ePlayStatus::play)? LABEL_PAUSE : LABEL_PLAY);
     ui->btnPlay->setEnabled(! m_pbar->isEmpty());
-    ui->btnStop->setEnabled(playerStatus != ePlayStatus_stop);
+    ui->btnStop->setEnabled(playerStatus != ePlayStatus::stop);
     // ui->btnLoad->setEnabled(playerStatus == ePlayStatus_stop);
 
     // Display bar
@@ -104,24 +91,24 @@ void MainWindow::on_playerPosChanged(uint8_t p_pos)
     }
 }
 
-void MainWindow::on_BtnPlay_clicked()
+void MainWindow::on_btnPlay_clicked()
 {
     QPlayer &player = QPlayer::getInstance();
 
     switch (player.getStatus())
     {
-    case ePlayStatus_play:
+    case ePlayStatus::play:
     {
         player.Pause();
         break;
     }
-    case ePlayStatus_pause:
+    case ePlayStatus::pause:
     {
         player.Resume();
         break;
     }
     default:
-    case ePlayStatus_stop:
+    case ePlayStatus::stop:
     {
         if (m_pbar->isEmpty())
         {
@@ -135,14 +122,12 @@ void MainWindow::on_BtnPlay_clicked()
     }
 }
 
-
-void MainWindow::on_BtnStop_clicked()
+void MainWindow::on_btnStop_clicked()
 {
     QPlayer::getInstance().Stop();
 }
 
-
-void MainWindow::on_BtnGenerate_clicked()
+void MainWindow::on_btnGenerate_clicked()
 {
     // Stop playback
     QPlayer::getInstance().Stop();
@@ -151,10 +136,10 @@ void MainWindow::on_BtnGenerate_clicked()
     m_pbar->Fill();
 
     // Automatic playback restart
-    on_BtnPlay_clicked();
+    on_btnPlay_clicked();
 }
 
-void MainWindow::on_BtnLoad_clicked()
+void MainWindow::on_btnLoad_clicked()
 {
     // Open File dialog box
     QString filename = QFileDialog::getOpenFileName(this,
@@ -177,7 +162,7 @@ void MainWindow::on_BtnLoad_clicked()
     }
 }
 
-void MainWindow::on_BtnSave_clicked()
+void MainWindow::on_btnSave_clicked()
 {
     // Save File dialog box
     QString filename = QFileDialog::getSaveFileName(this,
@@ -196,7 +181,7 @@ void MainWindow::on_BtnSave_clicked()
 
 
 
-void MainWindow::on_ChkLoop_checkStateChanged(const Qt::CheckState &arg1)
+void MainWindow::on_chkLoop_checkStateChanged(const Qt::CheckState &arg1)
 {
     bool bLoop = (arg1 == Checked);
     QPlayer::getInstance().setLoop(bLoop);
@@ -209,7 +194,7 @@ void MainWindow::updateTempo()
 }
 
 
-void MainWindow::on_SbTempo_valueChanged(int arg1)
+void MainWindow::on_sbTempo_valueChanged(int arg1)
 {
     if (arg1 > 0)
     {
@@ -218,7 +203,7 @@ void MainWindow::on_SbTempo_valueChanged(int arg1)
 }
 
 
-void MainWindow::on_Rd8Notes_toggled(bool checked)
+void MainWindow::on_rd8Notes_toggled(bool checked)
 {
     if (checked == true)
     {
@@ -241,7 +226,7 @@ void MainWindow::on_Rd8Notes_toggled(bool checked)
 }
 
 
-void MainWindow::on_Rd16Notes_toggled(bool checked)
+void MainWindow::on_rd16Notes_toggled(bool checked)
 {
     if (checked == true)
     {
@@ -264,7 +249,7 @@ void MainWindow::on_Rd16Notes_toggled(bool checked)
 }
 
 
-void MainWindow::on_ChkLinear_checkStateChanged(const Qt::CheckState &arg1)
+void MainWindow::on_chkLinear_checkStateChanged(const Qt::CheckState &arg1)
 {
     bool        linear  = (arg1 == Checked);
     ChPattern   pattern = m_pbar->getChPattern();
@@ -296,5 +281,3 @@ void MainWindow::on_ChkLinear_checkStateChanged(const Qt::CheckState &arg1)
     // Resume playback
     QPlayer::getInstance().Resume();
 }
-
-

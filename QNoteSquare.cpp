@@ -7,7 +7,7 @@
 #define STYLE_GC_L  "background-color: darkgreen;     border-color: rgb(200, 200, 200); border-style: solid; border-width: 1px; border-radius: 5px"
 #define STYLE_GC_H  "background-color: lightgreen;    border-color: rgb(255, 255, 255); border-style: solid; border-width: 1px; border-radius: 5px"
 #define STYLE_S_L   "background-color: transparent;   border-color: rgb(200, 200, 200); border-style: solid; border-width: 1px; border-radius: 5px"
-#define STYLE_S_H   "background-color: rgb(50,50,50); border-color: rgb(255, 255, 255); border-style: solid; border-width: 1px; border-radius: 5px"
+#define STYLE_S_H   "background-color: rgb(60,60,60); border-color: rgb(255, 255, 255); border-style: solid; border-width: 1px; border-radius: 5px"
 
 QString QNoteSquare::m_sStyleCH_L       = STYLE_CH_L;
 QString QNoteSquare::m_sStyleCH_H       = STYLE_CH_H;

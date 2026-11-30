@@ -68,21 +68,13 @@ void QPlayer::initSound(NoteInstr p_instr)
 }
 
 
-bool QPlayer::setStatus(ePlayStatus p_val)
+void QPlayer::setStatus(ePlayStatus p_val)
 {
-    bool bRet = true;
-
     if (p_val != getStatus())
     {
-        bRet = CPlayer::setStatus(p_val);
-
-        if (bRet == true)
-        {
-            emit statusChanged(p_val);
-        }
+        CPlayer::setStatus(p_val);
+        emit statusChanged(p_val);
     }
-
-    return bRet;
 }
 
 uint32_t QPlayer::playNote(NoteInstr p_notNoteInstr)

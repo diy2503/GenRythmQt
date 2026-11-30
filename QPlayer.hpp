@@ -25,7 +25,7 @@ public:
     }
 
     // Overriden inhirited methods
-    virtual bool setStatus(ePlayStatus p_val) override;
+    virtual void setStatus(ePlayStatus p_val) override;
 protected:
     virtual uint32_t playNote(NoteInstr p_notNoteInstr) override;
     virtual void     posChanged(uint8_t p_pos) override;
